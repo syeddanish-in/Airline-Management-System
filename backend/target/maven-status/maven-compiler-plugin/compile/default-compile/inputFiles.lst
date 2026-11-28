@@ -1,9 +1,16 @@
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\controller\BookingController.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\controller\FlightController.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\controller\PassengerController.java
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\dto\BookingRequest.java
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\dto\BookingResponse.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\FlightBookingApplication.java
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\model\Booking.java
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\model\BookingStatus.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\model\Flight.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\model\Passenger.java
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\repository\BookingRepository.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\repository\FlightRepository.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\repository\PassengerRepository.java
+C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\service\BookingService.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\service\FlightService.java
 C:\Users\loyal\airline-management-system\backend\src\main\java\com\airline\management\flight\service\PassengerService.java
