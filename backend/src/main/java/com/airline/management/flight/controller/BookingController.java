@@ -51,4 +51,11 @@ public class BookingController {
                 bookingService.getBookingByReference(reference));
     }
 
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<BookingResponse> cancelBooking(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(bookingService.cancelBooking(id));
+    }
+
 }

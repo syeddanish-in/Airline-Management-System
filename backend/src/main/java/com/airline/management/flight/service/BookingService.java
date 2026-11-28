@@ -92,6 +92,26 @@ public class BookingService {
         return mapToResponse(booking);
     }
 
+    @Transactional
+    public BookingResponse cancelBooking(Long id) {
+
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Booking not found"));
+
+        if (booking.getStatus() == BookingStatus.CANCELLED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Booking is already cancelled");
+        }
+
+        booking.setStatus(BookingStatus.CANCELLED);
+
+        Booking updatedBooking = bookingRepository.save(booking);
+
+        return mapToResponse(updatedBooking);
+    }
+
     private BookingResponse mapToResponse(Booking booking) {
 
         Passenger passenger = booking.getPassenger();
