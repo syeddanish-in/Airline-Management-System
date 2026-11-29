@@ -9,6 +9,7 @@ import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.util.StringUtils;
 
 @Service
 public class FlightService {
@@ -70,10 +71,35 @@ public class FlightService {
             Double minPrice,
             Double maxPrice) {
 
+        // Reject negative prices
+        if (minPrice != null && minPrice < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Minimum price cannot be negative");
+        }
+
+        if (maxPrice != null && maxPrice < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Maximum price cannot be negative");
+        }
+
+        // Minimum price cannot exceed maximum price
+        if (minPrice != null && maxPrice != null && minPrice > maxPrice) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Minimum price cannot exceed maximum price");
+        }
+
+        // Normalize city filters
+        origin = StringUtils.hasText(origin) ? origin.trim() : null;
+        destination = StringUtils.hasText(destination) ? destination.trim() : null;
+
         return flightRepository.searchFlights(
                 origin,
                 destination,
                 minPrice,
                 maxPrice);
     }
+
 }
