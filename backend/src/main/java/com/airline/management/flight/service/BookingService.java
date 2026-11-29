@@ -23,8 +23,7 @@ import com.airline.management.flight.dto.BookingResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-import com.airline.management.flight.model.User;
-import com.airline.management.flight.repository.UserRepository;
+import org.springframework.security.core.GrantedAuthority;
 
 @Service
 public class BookingService {
@@ -41,6 +40,15 @@ public class BookingService {
                 this.bookingRepository = bookingRepository;
                 this.passengerRepository = passengerRepository;
                 this.flightRepository = flightRepository;
+        }
+
+        private boolean isAdmin() {
+                Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+                return authentication.getAuthorities()
+                                .stream()
+                                .map(GrantedAuthority::getAuthority)
+                                .anyMatch("ROLE_ADMIN"::equals);
         }
 
         private String getCurrentUserEmail() {
@@ -61,6 +69,14 @@ public class BookingService {
                 Passenger passenger = passengerRepository.findById(passengerId)
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND, "Passenger not found"));
+
+                // Users can only create bookings for their own passenger profile.
+                if (!isAdmin()
+                                && !passenger.getEmail().equalsIgnoreCase(getCurrentUserEmail())) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.FORBIDDEN,
+                                        "You can only create bookings for your own passenger profile");
+                }
 
                 Flight flight = flightRepository.findById(flightId)
                                 .orElseThrow(() -> new ResponseStatusException(
