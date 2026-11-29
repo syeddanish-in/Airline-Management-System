@@ -1,0 +1,62 @@
+package com.airline.management.flight.service;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.airline.management.flight.dto.LoginRequest;
+import com.airline.management.flight.dto.RegisterRequest;
+import com.airline.management.flight.model.Role;
+import com.airline.management.flight.model.User;
+import com.airline.management.flight.repository.UserRepository;
+
+@Service
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+
+    public AuthService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            AuthenticationManager authenticationManager) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+    }
+
+    @Transactional
+    public User register(RegisterRequest request) {
+
+        String email = request.email().trim().toLowerCase();
+
+        if (userRepository.existsByEmail(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Email is already registered");
+        }
+
+        User user = new User(
+                email,
+                passwordEncoder.encode(request.password()),
+                Role.USER);
+
+        return userRepository.save(user);
+    }
+
+    public Authentication authenticate(LoginRequest request) {
+
+        String email = request.email().trim().toLowerCase();
+
+        return authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        email,
+                        request.password()));
+    }
+}
