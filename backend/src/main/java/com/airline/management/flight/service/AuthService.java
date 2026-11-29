@@ -14,6 +14,7 @@ import com.airline.management.flight.dto.RegisterRequest;
 import com.airline.management.flight.model.Role;
 import com.airline.management.flight.model.User;
 import com.airline.management.flight.repository.UserRepository;
+import com.airline.management.flight.security.JwtService;
 
 @Service
 public class AuthService {
@@ -25,10 +26,13 @@ public class AuthService {
     public AuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
-            AuthenticationManager authenticationManager) {
+            AuthenticationManager authenticationManager,
+            JwtService jwtService) {
+
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     @Transactional
@@ -58,5 +62,14 @@ public class AuthService {
                 new UsernamePasswordAuthenticationToken(
                         email,
                         request.password()));
+    }
+
+    private final JwtService jwtService;
+
+    public String login(LoginRequest request) {
+
+        Authentication authentication = authenticate(request);
+
+        return jwtService.generateToken(authentication);
     }
 }

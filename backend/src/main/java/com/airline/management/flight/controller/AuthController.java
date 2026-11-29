@@ -1,6 +1,7 @@
 package com.airline.management.flight.controller;
 
 import com.airline.management.flight.dto.AuthResponse;
+import com.airline.management.flight.dto.LoginRequest;
 import com.airline.management.flight.dto.RegisterRequest;
 import com.airline.management.flight.model.User;
 import com.airline.management.flight.service.AuthService;
@@ -34,10 +35,26 @@ public class AuthController {
                 user.getId(),
                 user.getEmail(),
                 user.getRole().name(),
+                null,
                 "Registration successful");
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        String token = authService.login(request);
+
+        return ResponseEntity.ok(
+                new AuthResponse(
+                        null,
+                        request.email().trim().toLowerCase(),
+                        null,
+                        token,
+                        "Login successful"));
     }
 }

@@ -14,4 +14,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findByPassenger_Id(Long passengerId);
 
     List<Booking> findByFlight_Id(Long flightId);
+
+    List<Booking> findByPassenger_EmailIgnoreCase(String email);
+
+    Optional<Booking> findByBookingReferenceAndPassenger_EmailIgnoreCase(
+            String reference, String email);
 }
