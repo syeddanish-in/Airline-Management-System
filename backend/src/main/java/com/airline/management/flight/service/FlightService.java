@@ -63,4 +63,17 @@ public class FlightService {
 
         flightRepository.delete(existingFlight);
     }
+
+    public List<Flight> searchFlights(
+            String origin,
+            String destination,
+            Double minPrice,
+            Double maxPrice) {
+
+        return flightRepository.searchFlights(
+                origin,
+                destination,
+                minPrice,
+                maxPrice);
+    }
 }
