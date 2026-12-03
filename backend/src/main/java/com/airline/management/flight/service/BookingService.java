@@ -47,8 +47,7 @@ public class BookingService {
 
                 return authentication.getAuthorities()
                                 .stream()
-                                .map(GrantedAuthority::getAuthority)
-                                .anyMatch("ROLE_ADMIN"::equals);
+                                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
         }
 
         private String getCurrentUserEmail() {
@@ -70,7 +69,6 @@ public class BookingService {
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 HttpStatus.NOT_FOUND, "Passenger not found"));
 
-                // Users can only create bookings for their own passenger profile.
                 if (!isAdmin()
                                 && !passenger.getEmail().equalsIgnoreCase(getCurrentUserEmail())) {
                         throw new ResponseStatusException(
