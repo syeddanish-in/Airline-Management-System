@@ -10,7 +10,12 @@ function App() {
       <main className="flex-1 bg-slate-100">
         <Header />
         <div className="p-6">
-          <StatCard />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <StatCard title="Total Flights" value="120" />
+            <StatCard title="Bookings" value="850" />
+            <StatCard title="Passengers" value="640" />
+            <StatCard title="Revenue" value="AED 250K" />
+          </div>
         </div>
       </main>
     </div>
