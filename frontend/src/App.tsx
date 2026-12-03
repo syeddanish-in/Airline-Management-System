@@ -1,6 +1,7 @@
 import StatCard from "./components/dashboard/StatCard";
 import Header from "./components/layout/Header";
 import Sidebar from "./components/layout/Sidebar";
+import FlightTable from "./components/dashboard/FlightTable";
 
 function App() {
   return (
@@ -16,7 +17,9 @@ function App() {
             <StatCard title="Passengers" value="640" />
             <StatCard title="Revenue" value="AED 250K" />
           </div>
+          <FlightTable />
         </div>
+
       </main>
     </div>
   );
