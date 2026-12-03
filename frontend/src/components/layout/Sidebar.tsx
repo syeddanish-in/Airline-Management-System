@@ -14,8 +14,10 @@ export default function Sidebar() {
                 AIR<span className="text-amber-400">FLOW</span>
             </h1>
             <nav className="mt-10 space-y-2">
-                <button className="flex items-center gap-3 rounded-lg bg-amber-400 px-4 py-3 font-semibold text-slate-950">Dashboard
-                    <LayoutDashboard size={18} /> </button>
+                <button className="flex items-center gap-3 rounded-lg bg-amber-400 px-4 py-3 font-semibold text-slate-950">
+                    <LayoutDashboard size={18} />
+                    Dashboard
+                </button>
                 <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-slate-400 hover:bg-slate-800 hover:text-white">
                     <Plane size={18} />
                     Flights
