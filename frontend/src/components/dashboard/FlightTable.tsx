@@ -1,3 +1,4 @@
+import flights from "../../data/flights";
 
 export default function FlightTable() {
     return (
@@ -20,37 +21,15 @@ export default function FlightTable() {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr className="border-b text-sm">
-                        <td className="p-3 font-semibold">EK503</td>
-                        <td className="p-3">Dubai → London</td>
-                        <td className="p-3">10:30 AM</td>
-                        <td className="p-3">
-                            <span className="rounded-full bg-green-100 px-3 py-1 text-green-700">
-                                On Time
-                            </span>
-                        </td>
-                    </tr>
-                    <tr className="border-b text-sm">
-                        <td className="p-3 font-semibold">EK215</td>
-                        <td className="p-3">Dubai → New York</td>
-                        <td className="p-3">11:45 AM</td>
-                        <td className="p-3">
-                            <span className="rounded-full bg-green-100 px-3 py-1 text-green-700">
-                                On Time
-                            </span>
-                        </td>
-                    </tr>
-
-                    <tr className="border-b text-sm">
-                        <td className="p-3 font-semibold">EK512</td>
-                        <td className="p-3">Dubai → Mumbai</td>
-                        <td className="p-3">01:20 PM</td>
-                        <td className="p-3">
-                            <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-700">
-                                Delayed
-                            </span>
-                        </td>
-                    </tr>
+                    {flights.map((flight) => (
+                        <tr key={flight.number} className="border-b text-sm">
+                            <td className="p-3 font-semibold">{flight.number}</td>
+                            <td className="p-3">{flight.route}</td>
+                            <td className="p-3">{flight.departure}</td>
+                            <td> <span className={`rounded-full px-3 py-1 text-xs font-semibold ${flight.status === "Delayed" ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"
+                                }`}>{flight.status}</span></td>
+                        </tr>
+                    ))}
                 </tbody>
             </table>
 
