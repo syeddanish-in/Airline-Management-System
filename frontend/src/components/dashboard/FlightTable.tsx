@@ -4,16 +4,24 @@ export default function FlightTable() {
     return (
         <div className="mt-6 rounded-xl bg-white p-5 shadow-sm">
 
-            <h2 className="text-lg font-bold text-slate-900">
-                Recent Flights
-            </h2>
+            <div className="flex items-center justify-between">
+                <div>
+                    <h2 className="text-lg font-bold text-slate-900">
+                        Recent Flights
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-500">
+                        Overview of scheduled flights
+                    </p>
+                </div>
 
-            <p className="mt-1 text-sm text-slate-500">
-                Overview of scheduled flights
-            </p>
+                <button className="text-sm font-semibold text-amber-600 hover:text-amber-700">
+                    View All
+                </button>
+            </div>
+
             <table className="mt-6 w-full text-left">
                 <thead>
-                    <tr className="border-b text-sm text-slate-500">
+                    <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                         <th className="p-3">Flight</th>
                         <th className="p-3">Route</th>
                         <th className="p-3">Departure</th>
@@ -22,7 +30,10 @@ export default function FlightTable() {
                 </thead>
                 <tbody>
                     {flights.map((flight) => (
-                        <tr key={flight.number} className="border-b text-sm">
+                        <tr
+                            key={flight.number}
+                            className="border-b border-slate-100 text-sm transition-colors hover:bg-slate-50"
+                        >
                             <td className="p-3 font-semibold">{flight.number}</td>
                             <td className="p-3">{flight.route}</td>
                             <td className="p-3">{flight.departure}</td>
